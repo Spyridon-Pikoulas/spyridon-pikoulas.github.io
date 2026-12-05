@@ -1,0 +1,145 @@
+---
+layout: guide
+title: "Reference · Cozy Farming RPG Template"
+nav: Reference
+order: 6
+permalink: /docs/rpg-template/reference/
+description: "Cozy Farming RPG Template's reference: the controls on keyboard and gamepad, the console commands to test with, and the values of each Blueprint the game is tuned in."
+---
+
+# Reference
+
+The controls, the console commands to test with, and the values each Blueprint is tuned in. The
+plugins' own settings, components and nodes are in their guides.
+
+## Controls
+
+The one input map is `Controls/IMC_RPG`; change a key there.
+
+| Action | Keyboard and mouse | Gamepad |
+|---|---|---|
+| Move | W A S D | Left stick |
+| Look | Mouse | Right stick |
+| Jump | Space | A |
+| Run | Shift, held | Left stick click, held |
+| Use what is in hand: swing, till, water, sow | Left mouse button | X |
+| Pick and harvest by hand | Right mouse button | Right trigger |
+| Dodge | Left Ctrl | B |
+| Talk, pick up, open, sleep | E | Y |
+| Hotbar slot | 1 to 0 | |
+| Next, previous slot | Mouse wheel | RB, LB |
+| Eat, drink the slot's item | H | D-pad up |
+| Abilities 1 to 6 | Q R F G T B | LT held with A B X Y, D-pad left, right |
+| Lock on | Middle mouse button | Right stick click |
+| Inventory | I | View |
+| Quest log | J | D-pad down |
+| Skill trees | K | |
+| Attributes | C | |
+| World map | M | |
+| Third-person or top-down camera | V | |
+| Pause | Esc | Menu |
+
+## Console commands
+
+Press <kbd>`</kbd> while playing in the editor. These are the plugins' commands that move
+Brookhollow on fastest; each plugin's reference lists the rest.
+
+| Command | Does |
+|---|---|
+| `Farm.Hour 18` | The clock on to that hour, the next day's if it has passed. The villagers, sun and lamps follow. |
+| `Farm.Day` | The farm on a whole day: the crops grow, the bin pays. |
+| `Farm.GrowAll` | Every crop ready to harvest. |
+| `Inventory.Give IronOre 6` | An item into the bag, by its asset's name or display name; `Inventory.Give Coins 500` into the wallet. |
+| `Quest.Start Mine` | Starts a quest whatever its state and requirements. |
+| `Quest.Complete Supper` | Completes a quest, or with an objective's id, that objective. |
+| `Quest.Report Quest.Kill.Wolf 2` | Reports a quest event, as the game does. |
+| `Quest.List` | Your quests, their objectives and tags, to the log. |
+| `Progress.XP TK_Combat 400` | XP on a track. |
+| `Progress.Unlock ST_Combat FrostNova` | Learns a node whatever it requires. |
+| `Npc.Why Mara` | What a villager chose to do and why. |
+| `Map.Reveal` | Every region revealed. |
+
+## BP_Hero
+
+The values the game is tuned in, by category in **Details**. Lists side by side are read at the
+same place: the third entry of one goes with the third of the other.
+
+| Category | Values | What they are |
+|---|---|---|
+| Moves | `ComboMontages`, `StrikeFrom`, `StrikeTo`, `SwingLength`, `SwingDamage` | The three swings' montages, the part of each that hits (in seconds), its length and its damage. |
+| Moves | `DodgeMontage`, `HitMontage`, `DeathMontage`, `DodgeEffect` | The roll, the flinch, the fall, and the status a roll gives (`Combat/GE_Dodge`). |
+| Hands | `Weapons`, `WeaponPower` | The items that swing, and their damage multiplier. |
+| Hands | `ToolItems`, `ToolIndices` | The items that work the field, and which Farming tool each is (1 hoe, 2 can, 4 fertilizer, 5 rod). |
+| Hands | `SeedItems`, `SeedCrops` | Seed items, and the crop each sows. |
+| Hands | `FarmIds`, `FarmItems`, `FarmKinds` | Farming's item ids, the bag's item for each, and what it is (0 an item, 1 a crop, 2 a fish). |
+| Hands | `Kit`, `KitCounts` | A new game's hotbar. |
+| Quests | `ReportedItems`, `ReportedTags` | Items that report a tag as they come into the bag. |
+| Quests | `HeldItems`, `HeldTags` | Items that report a tag as they're taken in hand. |
+| Quests | `TakeEvents`, `TakeItems`, `TakeCounts`, `TakeTags` | A talk's `do event` that takes items from the bag, and the tag reported once taken. |
+| Quests | `ToolTags` | The tag each Farming tool's use reports, by its index. |
+| Skills | `TreeAssets`, `TreeNodes`, `TreeAbilities`, `TreeSlots` | Tree nodes that give an ability, and its slot. |
+| Skills | `UnlockTrees`, `UnlockNodes`, `UnlockTags` | Tree nodes that unlock recipes, by the recipes' tag. |
+| Skills | `PerkTrees`, `PerkNodes` | Tree nodes that are perks. |
+| Skills | `ToolXP`, `HarvestXP`, `CatchXP` | Farming XP for each tool's use and a harvest, Fishing XP for a catch. |
+| Looks | `Looks` | Each player's material, by the order they joined. |
+
+Its components: the **Ability System** (health, stamina, mana, the abilities and `DA_Heal`), the
+**Farmer** and **Fishing** (bait `Worm`), the **Bag** (7 by 4) and **Hotbar** (10), **Equipment**,
+the **Crafter** with its recipes, the **Wallet** and the **Nameplate**.
+
+## BP_RPGPlayerState
+
+| Category | Values | What they are |
+|---|---|---|
+| Rewards | `RewardQuests`, `RewardCoins` | The coins each quest pays. |
+| Rewards | `ItemQuest`, `Items`, `ItemCounts` | An item a quest gives, by the quest's place in `RewardQuests`. |
+| Rewards | `XPQuest`, `XPTracks`, `XPAmounts` | XP a quest gives on a track, the same way. |
+| Goals | `GoalQuests`, `GoalStages`, `GoalTags` | The actor, by its tag, that the marker follows while a quest is at a stage. |
+| Look | `Look` | The player's look, set by the order they joined. |
+
+## BP_Enemy
+
+| Value | What it is |
+|---|---|
+| `Loot` | Its loot table, rolled on its death into pickups. |
+| `KillTag` | The quest event its death reports, to every player. |
+| `HitMontage`, `DeathMontage` | Its flinch and its fall. |
+| `RespawnSeconds` | How long until it comes back home, 120. |
+| `NightOnly` | Out only from dusk to dawn. |
+
+The children (`BP_Slime`, `BP_Wolf`, `BP_Boar`, `BP_Goblin`, `BP_GoblinChief`) set these with the
+**Brain**'s role, the **Abilities**' attacks and health, and the **XP** given.
+
+## BP_Villager
+
+| Value or component | What it is |
+|---|---|
+| **Brain** | Their name and role, `R_<Id>`: the day by the hour. |
+| **Speaker** | Their talk, `Dialogue/<Id>`, their speaker id and the tag a talk reports. |
+| **Marker** | Their name and icon on the minimap. |
+| **Vendor** | Their shop's goods, prices and stock, the coin, what it buys and at what part of its price. Restocked at dawn. |
+| `Look` | Their material. |
+
+## BP_RPGGameInstance
+
+| Value | What it is |
+|---|---|
+| `DayLength` | Minutes a day, 20. |
+| `Sensitivity`, `InvertY` | The look's speed and its vertical sense, as the settings menu sets them. |
+| `GameMap`, `MenuMap` | `L_Brookhollow` and `L_MainMenu`. |
+
+Settings and saves live in the player's `Saved/SaveGames`: `Settings`, the three slots and
+`Continue`.
+
+## Project settings
+
+| Where | What Brookhollow sets |
+|---|---|
+| **Maps & Modes** | `L_MainMenu` as the game's first map, `BP_RPGGameMode` and `BP_RPGGameInstance`. |
+| **Gameplay Tags** | The `Quest.*` events, the `NPC.*` days and spots, the recipes' unlocks. |
+| **Plugins > Quest & Dialogue System** | The input map, the tracker's and log's look. |
+| **Plugins > NPC Behavior & Daily Life System** | The monsters' faction hostile to the players'. |
+| **Plugins > Inventory, Equipment & Crafting System** | The coin; the input bound by the game, not the plugin. |
+| **Plugins > RPG Skill Tree & XP System** | The three tracks and trees every player has. |
+| **Plugins > World Map, Minimap & Compass System** | The map's key, its style (`Data/DA_MapStyle`) and its place over the other screens. |
+| **Plugins > Farming & Fishing System** | The input map, the hour the bed wakes to, the tools' meshes. |
