@@ -287,8 +287,50 @@ chases. Badly hurt, he flees.
 ```cpp
 #include "NLLibrary.h"
 
-UNLLibrary::MakeNPCNoise(this, GetActorLocation(), 0.3f, this, 1200.f);  // a footstep, heard about 6 m off
+UNLLibrary::MakeNPCNoise(this, GetActorLocation(), 0.3f, this, 1200.f);  // a footstep, up to 3.6 m away
 ```
+
+## Distract a guard
+
+[Download the decoy Blueprints](/docs/npc-daily-life/Decoy.zip) (ZIP, 272 KB).
+Throw a pebble over cover. The guard investigates the landing, then
+returns to patrol. Start with [a guard already on patrol](#set-up-guards-and-a-patrol).
+Tested in single-player with NPC Life 1.0.0 on UE 5.6.1.
+
+{% include figure.html src="decoy-guard.png" alt="The player in red stands behind crates. A guard in blue runs towards the marked impact on the right." caption="The guard can hear the landing while the player stays out of sight. The marker and labels are shown here to explain the test." %}
+
+1. Close the editor. Copy `BP_Decoy.uasset` and `BP_DecoyThrower.uasset`
+   from the ZIP’s **Content** folder directly into your project’s **Content** folder.
+   Keep the names. If either file already exists, use the manual steps in
+   `wiring.md` instead.
+2. Open the player character Blueprint. Drag `BP_DecoyThrower` from the
+   Content Browser into **Components**, then drag that component into
+   the **Event Graph**.
+3. Pull from the component pin and search for `ThrowDecoy`. Connect
+   **Pressed** on the <kbd>F</kbd> key event to **Throw Decoy**.
+   If you use an Enhanced Input action instead, connect **Started** for
+   one throw per press. Compile and save.
+
+    {% include figure.html src="decoy-key.png" alt="F Pressed connects to Throw Decoy. The Decoy Thrower component feeds Target." caption="The player character calls Throw Decoy on the component. Leave Released disconnected." %}
+
+4. In Play, stand behind cover and leave 70 cm clear in front of the
+   character’s eyes. The pebble starts there, skipping that gap.
+   Aim up about 40° and tap <kbd>F</kbd>. On level ground
+   the pebble travels about 17 m. Aim for a walkable spot within 20 m of
+   the guard. If the pebble hits a wall first, the noise comes from the wall.
+
+If cover hides the reaction, use **Eject** in Play In Editor after the
+throw and fly the camera above the wall. Watch the guard leave the route,
+look around and walk back.
+
+### How the guard finds the landing
+
+Open `BP_Decoy`. **On Projectile Stop** sends the first hit’s **Impact Point**
+to **Make NPC Noise**. Leaving **Instigator** empty lets nearby NPCs hear
+the impact without identifying the thrower. Allies can hear it too.
+The node signals the AI without playing an audio clip.
+
+{% include figure.html src="decoy-impact.png" alt="On Projectile Stop sends Impact Result to Break Hit Result. Impact Point feeds Location on Make NPC Noise. Instigator is empty, Loudness is 1 and Range is 2000." caption="The pebble makes one noise, then destroys itself. A guard who sees an enemy can still chase." %}
 
 ## Add enemies and set who fights whom
 

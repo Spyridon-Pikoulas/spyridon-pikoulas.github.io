@@ -509,7 +509,7 @@ Nodes for any actor, under **NPC Life**.
 | Get Faction (Actor) | Its brain's faction, an `NPC.Faction` tag among its **Tags**, or for a player's pawn the **Player Faction** setting. |
 | Get Attitude (A, B) | Friendly, Neutral or Hostile, by their factions and the settings. |
 | Get Health (Actor), Is Defeated (Actor) | By [NL Combatant](#nl-combatant); 1 and false without it. |
-| Make NPC Noise (Location, Loudness 1, Instigator, Range 2000) | A noise the NPCs within **Range** hear: footsteps, a gunshot, a dropped crate. A noise makes NPCs suspicious, never alarmed; louder is more so. |
+| Make NPC Noise (Location, Loudness 1, Instigator, Range 2000) | Raises suspicion. Supply **Instigator** for a footstep an NPC can remember, or leave it empty for an anonymous noise within **Range** × **Loudness** cm. See [Distract a guard](how-to.md#distract-a-guard). |
 | Get Tag Leaf (Tag) | `Alarm` from `NPC.Fact.Alarm`. |
 
 ## Interfaces

@@ -32,7 +32,7 @@ use the same logic with different workplaces, props and animations.
 | A shopkeeper with opening hours | [Read the schedule](how-to.md#show-a-shopkeepers-hours) and [reserve a stall](how-to.md#keep-a-spot-for-one-role) |
 | A conversation that reacts to the player | [Hand off to dialogue](how-to.md#hand-the-npc-to-your-dialogue-system) and [use memories](concepts.md#needs-and-memory) |
 | Two players taking turns with Ada | [Connect Quest & Dialogue in Blueprint](dialogue.md) using the separately sold plugin. |
-| A guard who responds to a disturbance | [Senses](concepts.md#senses-alarm-and-factions) and [patrol routes](how-to.md#set-up-guards-and-a-patrol) |
+| A guard who responds to a disturbance | [Throw a decoy](how-to.md#distract-a-guard) · [Patrol routes](how-to.md#set-up-guards-and-a-patrol) · [Senses](concepts.md#senses-alarm-and-factions) |
 | A market with visitors | [Schedule a crowd](how-to.md#fill-an-area-with-a-crowd) |
 | A farmer who remembers you after his field unloads | [Play Lunch Run](#lunch-run) · [Set up a resident](how-to.md#keep-one-resident-across-streamed-levels) |
 | A character with custom animations | [Assign a mesh and anim set](how-to.md#use-your-own-character-and-animations) |
