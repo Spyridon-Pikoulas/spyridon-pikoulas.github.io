@@ -25,7 +25,7 @@ adjust the outline by hand or let your game generate a new settlement during pla
 | Fit a village between existing roads and a river | [Use your roads](how-to.md#lay-a-village-along-your-own-roads), draw a [boundary](how-to.md#draw-the-villages-outline) and mark a [stream](how-to.md#lay-a-stream-or-keep-one-out). |
 | Put farms outside a walled town | Give each [quarter](how-to.md#add-a-quarter) its own rules. [Wall the centre](how-to.md#put-walls-round-the-village-or-a-quarter) and check where roads meet the gates. |
 | Give villagers a home and a job | [Claim places](how-to.md#give-npcs-a-home-and-a-workplace) in your own game or [connect two residents](residents.md) with NPC Behavior & Daily Life. |
-| Change the art | Duplicate the [kit](kit.md) and try replacing one wall style. Use [PCG](how-to.md#dress-the-village-with-pcg) to scatter details around the buildings. |
+| Change the art | [Carve a wall in Blender](kit.md#carve-a-wall-in-blender) and try it in a copy of the kit. Use [PCG](how-to.md#dress-the-village-with-pcg) to scatter details around the buildings. |
 | Keep a favourite layout | [Pin buildings and clear space](how-to.md#move-pin-or-remove-a-building) or [bake the result](how-to.md#bake-a-village-to-actors) to edit individual actors. |
 | Build a different village each game | Pass a seed to the [runtime generator](how-to.md#build-a-village-during-play). [Save the layout edits](how-to.md#save-a-village-and-its-edits) with that seed. |
 

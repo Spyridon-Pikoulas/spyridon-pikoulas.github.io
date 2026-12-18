@@ -30,6 +30,36 @@ kit is the default; point a village at a kit of yours to build the same layouts 
 The village type names wall and roof styles by **Name** (`Stone`, `Plaster`, `Thatch`...). Keep
 the names the type uses, or change the type's rings and roles to your styles' names.
 
+## Carve a wall in Blender
+
+[Download the editable stone wall](/docs/village-generator/VillageStone.zip) (ZIP, 106 KB).
+The file includes the wall, a raised flower and a collision box. The two
+meshes already have the scale, names and pivot the kit needs. The enclosed
+README lists the FBX settings for Blender 5.3 and Unreal Engine 5.6.1.
+
+1. Open `VillageStone.blend`. With the pointer over the wall, press <kbd>Tab</kbd>.
+   The petals and centre are selected. Press <kbd>S</kbd>, <kbd>Y</kbd>, type
+   `0.8` and press <kbd>Enter</kbd> to narrow the flower. To turn the petals diagonally as shown below,
+   press <kbd>R</kbd>, <kbd>X</kbd>, type `45` and press <kbd>Enter</kbd>.
+   Press <kbd>Tab</kbd> again.
+2. Export `SM_Stone_Rose.fbx` following the README. Leave **Selected Objects**
+   off so the collision box goes with it.
+3. Import the FBX into your project with **Build Nanite**, **Import Materials**
+   and **Import Textures** off. Set the first material slot to `MI_Town_Static` from the plugin’s
+   **Kit** → **Materials** folder. Save the mesh.
+4. In [your copy of the kit](#start-from-the-stylized-kit), set **Wall Styles** → **Stone** → **Plain** to
+   `SM_Stone_Rose` and save. This changes every plain stone panel using that kit.
+5. On the [quickstart village](quickstart.md), set **Type** to
+   `DA_VG_StoneAndSlate`, **Seed** to `42` and **Kit** to your copy. Click
+   **Generate**. Look for the flower beside a shuttered window. Click
+   **Generate** again to check that the pattern stays in place.
+
+{% include figure.html src="stone-rose.png" alt="Two stone panels with raised four-petal flowers flank a red-shuttered window. The left panel meets the corner of the house." caption="The window and corner still use the original meshes. In Play, walk into the wall to check collision." %}
+
+The example has 680 triangles and one level of detail. The original panel
+has 320 triangles at full detail. For a large village, add simpler versions
+for distant views.
+
 ## The grid
 
 Every piece sits on one grid, which the kit's **Grid** fields describe:
