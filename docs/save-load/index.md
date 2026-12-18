@@ -129,9 +129,9 @@ a game instance subsystem and a **Saveable** actor component.
   `L_Cottage_Larder`. In a Blank project you play as the included animated
   traveller. If your project has Quinn and the Third Person animation
   Blueprint, the demo uses them instead.
-- **Docs/README.md** includes an offline quickstart. The
-  [installation guide](install.md#ship-without-the-example) explains how to
-  leave the example out of a packaged game.
+- **Docs/README.md** includes an offline quickstart. The installation guide
+  explains how to [package the example](install.md#package-the-playable-example)
+  or [leave it out of your game](install.md#ship-without-the-example).
 
 For Blueprint and C++ projects in **Unreal Engine 5.6, 5.7 and 5.8**.
 

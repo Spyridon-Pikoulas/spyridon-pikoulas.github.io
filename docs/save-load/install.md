@@ -72,6 +72,17 @@ The [how-tos](how-to.md) give the C++ beside each Blueprint answer.
 > packaged game is the engine's ready-built one, without the plugin, and stops as it starts with
 > "Unable to load plugin". The project keeps the plugin ticked in **Edit > Plugins** either way.
 
+## Package the playable example
+
+In **Project Settings > Maps & Modes**, set **Game Default Map** to
+`/SaveLoad/Demo/L_Village`. Under **Packaging**, show the advanced settings.
+
+- Add `/SaveLoad/Demo/L_Village` and `/SaveLoad/Demo/L_Cottage` to **List of maps to include in a packaged build**.
+- Under **Additional Asset Directories to Cook**, add `/SaveLoad/Demo` for the traveller and guide pictures and `/SaveLoad/Meshes/Demo` for the chest lid.
+
+If your build command specifies maps, include both there too. A build
+with only the village can show the traveller but leave the cottage out.
+
 ## Ship without the example
 
 In a project copy of `SaveLoad.uplugin`, add
