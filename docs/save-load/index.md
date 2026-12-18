@@ -126,8 +126,9 @@ a game instance subsystem and a **Saveable** actor component.
 - **SaveLoad** contains the runtime, slot menu, inspector, storage and migration
   tools. **SaveLoadDemo** contains the example game and its controls.
 - **Content/Demo** contains `L_Village`, `L_Cottage` and the streamed
-  `L_Cottage_Larder`. The demo can use the Third Person template mannequin
-  when available. The plugin excludes Epic’s character assets.
+  `L_Cottage_Larder`. In a Blank project you play as the included animated
+  traveller. If your project has Quinn and the Third Person animation
+  Blueprint, the demo uses them instead.
 - **Docs/README.md** includes an offline quickstart. The
   [installation guide](install.md#ship-without-the-example) explains how to
   leave the example out of a packaged game.
