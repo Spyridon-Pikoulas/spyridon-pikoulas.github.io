@@ -53,6 +53,51 @@ Finding the ring will report one.
 
 ## 3. Write the dialogue
 
+<details id="try-mira">
+  <summary>Write and play in your browser</summary>
+  <link rel="stylesheet" href="/docs/quest-dialogue/mira.css">
+  <script defer src="/docs/quest-dialogue/mira.js"></script>
+  <noscript>Enable JavaScript to play here, or copy the example below.</noscript>
+  <div id="exercise" hidden>
+    <p>Rewrite Mira’s offer and both replies. Decline, then talk again. Accept and visit Mira before and after finding the ring.</p>
+    <div class="workspace">
+      <div role="group" aria-label="Write the dialogue" class="editor">
+        <label for="offer">Mira’s offer</label>
+        <textarea dir="auto" id="offer" rows="2" aria-describedby="hint offer-error">I lost my ring by the old well. Would you look for it?</textarea>
+        <p id="offer-error" class="error"></p>
+        <label for="accept">Accept</label>
+        <textarea dir="auto" id="accept" rows="1" aria-describedby="hint accept-error">I'll find it.</textarea>
+        <p id="accept-error" class="error"></p>
+        <label for="decline">Decline</label>
+        <textarea dir="auto" id="decline" rows="1" aria-describedby="hint decline-error">Not now.</textarea>
+        <p id="decline-error" class="error"></p>
+        <p class="note" id="hint">One line of plain text per field. Editing restarts the quest.</p>
+      </div>
+      <div role="group" aria-label="Play the scene" class="preview">
+        <div class="scene">
+          <img src="/docs/quest-dialogue/shots/mira.png" alt="" width="64" height="64">
+        </div>
+        <div class="stage">
+          <div id="speech" tabindex="-1" role="group" aria-labelledby="speaker line" aria-describedby="state">
+            <strong id="speaker">Mira</strong>
+            <p id="line" dir="auto"></p>
+          </div>
+          <div id="actions"></div>
+        </div>
+        <div class="controls">
+          <span id="state"></span>
+          <button id="restart" disabled>Restart quest</button>
+        </div>
+      </div>
+    </div>
+    <div class="export">
+      <button id="download" disabled>Download Mira.qds</button>
+      <p>Import this dialogue beside the <a href="#2-make-the-quest">Ring quest</a>. In Unreal, the <a href="#5-place-the-ring">trigger</a> replaces the well button. <a href="https://www.fab.com/listings/8bcac035-c764-4695-9f78-80f9c12f7b16">Get Quest &amp; Dialogue on Fab</a>.</p>
+    </div>
+    <p id="feedback" role="status"></p>
+  </div>
+</details>
+
 Dialogue is a text file in the [script format](script.md). Mira's checks the quest first, so
 she says the right thing before, during and after it:
 
@@ -83,7 +128,7 @@ The first line names who speaks: lines starting `Mira:` show under the name "Mir
 lines jump to a label (`== thanks`) when they hold, `*` lines are choices, and `end` ends the
 talk.
 
-1. Save the text above as `Mira.qds` in your project’s source files. In Notepad, choose **All files** so the name doesn’t end in `.txt`.
+1. Put your downloaded `Mira.qds` in your project’s source files, or save the text above as `Mira.qds`. In Notepad, choose **All files** so the name doesn’t end in `.txt`.
 2. Drag `Mira.qds` from its folder into the Content Browser. It becomes the dialogue asset
    `Mira`, beside the quest.
 
@@ -124,7 +169,7 @@ If you entered before accepting the quest, leave the box and walk back in after 
 
 Press **Play**.
 
-1. Walk up to Mira and press <kbd>E</kbd>. She asks for help. Pick **I'll find it.** with the
+1. Walk up to Mira and press <kbd>E</kbd>. She asks for help. Pick **I'll find it.** (or your own first reply) with the
    mouse or <kbd>1</kbd>, then press <kbd>Enter</kbd> past her thanks. A **New Quest** notice names
    it, and the tracker at the top right keeps it.
 

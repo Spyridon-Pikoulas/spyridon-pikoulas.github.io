@@ -14,7 +14,7 @@ Try a reply in one script and see how a second character reacts. The dialogue ed
 can follow the same player across conversations. This plugin connects dialogue, objectives and a quest log in
 Unreal Engine 5.6–5.8. You can build the examples entirely in Blueprint.
 
-[Get it on Fab](https://www.fab.com/listings/8bcac035-c764-4695-9f78-80f9c12f7b16) · [Try the Windows demo](https://github.com/heyheythere-games/quest-dialogue-demo/releases/latest) · [Build your first quest](quickstart.md)
+[Get it on Fab](https://www.fab.com/listings/8bcac035-c764-4695-9f78-80f9c12f7b16) · [Play and edit Mira’s dialogue in your browser](quickstart.md#try-mira) · [Try the Windows demo](https://github.com/heyheythere-games/quest-dialogue-demo/releases/latest) · [Build your first quest](quickstart.md)
 
 {% include figure.html src="demo-talk.jpg" size="wide" alt="Mira the Herbalist welcomes the player outside her hut. Her apprentice Pip stands nearby. Mira’s portrait and words appear in the dialogue box." caption="Two speakers share one script. Pip joins the conversation when Mira needs help." %}
 
