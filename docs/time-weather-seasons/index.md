@@ -26,6 +26,11 @@ Unzip the Windows download and run **WeatherTryout.exe**. In the editor,
 [show plugin content](install.md#enable-it-in-your-project), open
 **Plugins > Time, Weather & Seasons System > Demo > L_Town** and press **Play**.
 
+In a Blank project you play as a hooded traveller. The demo uses Quinn if
+your project has her mesh and animation. The **% wet** reading shows how wet your
+character is. Quinn’s tint follows that reading. The traveller’s coat
+follows the weather on the town surfaces, even under cover.
+
 1. Press <kbd>1</kbd> or **B** for a storm. Open the readings with
    <kbd>P</kbd> or **D-pad up**. Watch wetness and puddles build at different rates.
 2. Walk through the garden gate. Open the cottage door with <kbd>E</kbd>
