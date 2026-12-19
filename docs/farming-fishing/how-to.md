@@ -10,7 +10,8 @@ description: "Answers to the common tasks in Farming & Fishing System: your inve
 # How-tos
 
 Start from the [field and pond](quickstart.md) or go straight to
-[planting forecasts](#check-for-a-late-planting), [fish and bait](#fish-with-bait-and-keep-a-fish-book),
+[planting forecasts](#check-for-a-late-planting), [dock fishing](#fish-from-a-dock),
+[fish and bait](#fish-with-bait-and-keep-a-fish-book),
 [animals](#keep-animals), [time](#follow-your-own-day-and-night), [saving](#save-and-load-the-farm)
 or [controls](#use-your-own-character-input-and-hud).
 
@@ -224,6 +225,36 @@ bite now ("Not in Winter", "Only from 20 to 5", "Only in the rain", "Only in cle
 Saving a fish or a table checks it too: a fish without an **Item Id** is an error in the Message
 Log, and a table with no fish a warning. Saving the map checks each Fishing Water: one without a
 table is an error, or a warning if it refills cans.
+
+## Fish from a dock
+
+Unreal’s **Water Body Lake** draws the lake. **Fishing Water** boxes decide where a cast
+can land. Their top faces set the bobber height. This optional example fits the default
+3–14 m cast from one spot on a gently curved shore. The script checks for open
+water 14.1 m ahead across a span of 14.1 m to either side of the marker.
+
+[Download DockFishing.zip](/docs/farming-fishing/DockFishing.zip) and extract `fit.py`.
+The ZIP contains just the editor script. Start with your own dock and lake,
+clear of other Fishing Water boxes.
+
+1. Enable **Water** and **Python Editor Script Plugin** under **Edit > Plugins**.
+   Restart the editor. Use a flat lake with a closed spline that follows the bank.
+2. Place a **Target Point** at the end of the dock over water. Rotate its local
+   **+X** axis towards open water, with the bank behind it.
+3. In the Outliner select only the lake and the Target Point. Choose
+   **Tools > Execute Python Script** and open `fit.py`.
+4. Check the six selected boxes from above. They share `DA_FishTable_Pond` with
+   fish shadows off. Adjust any edges that miss water or cover grass, then save.
+
+{% include figure.html src="dock-fishing.png" size="wide" alt="Top view of the dock with five angled orange boxes along the curved bank and a large rectangle offshore." caption="The boxes overlap. Check the narrow strips between their straight edges and the curved bank." %}
+
+In Play, stand at the marker and [cast](quickstart.md#5-fish) to either side.
+Try the grass too. In our UE 5.6.1 test, both host and guest could cast to all
+12 targets on water and none of the 12 on land.
+
+If you move the marker or change the shoreline or water level, undo the batch or
+delete its six boxes before running the script again. [Fit boxes by hand](quickstart.md#4-make-a-pond)
+for tight bends, islands or a second bank in range. The script ignores obstacles and depth.
 
 ## Fish with bait and keep a fish book
 

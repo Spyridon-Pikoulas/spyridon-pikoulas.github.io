@@ -40,6 +40,7 @@ the basket and fish book.
 | I want to… | Start here |
 |---|---|
 | Put a field and a pond in my map | [Quickstart](quickstart.md) shows the default tools, planting, watering and reeling. |
+| Fish from a dock on a curved shore | [Fit the fishing area](how-to.md#fish-from-a-dock) with an optional Unreal Editor script. |
 | Keep each player’s harvest in their own bag | [One seed in co-op](inventory.md) connects two Blueprint graphs to the separately sold Inventory plugin. |
 | Change what grows or bites | [Crops and fish](crops-and-fish.md) lists the 13 crops, 10 fish and two catch tables. Make a [new crop](how-to.md#grow-a-crop-of-your-own) or [a new fish](how-to.md#add-fish-of-your-own). |
 | Set up a working farm | Add [animals](how-to.md#keep-animals), [sprinklers and greenhouses](how-to.md#water-with-sprinklers-grow-under-glass) or [pots and raised beds](how-to.md#set-down-planters). |
