@@ -290,6 +290,27 @@ chases. Badly hurt, he flees.
 UNLLibrary::MakeNPCNoise(this, GetActorLocation(), 0.3f, this, 1200.f);  // a footstep, up to 3.6 m away
 ```
 
+## Route a guard around a moving gate
+
+Give [a patrol](#set-up-guards-and-a-patrol) two ways between its stops. Close the gate
+while the guard is walking towards it. The guard should take the long way around the
+wall. Open it before the return trip and the guard should use the shortcut.
+
+1. Cover both routes with a **Nav Mesh Bounds Volume**. Press <kbd>P</kbd> in the level
+   viewport to check that the green area continues around the wall.
+2. On the sliding panel, set **Mobility** to **Movable**, enable **Can Ever Affect Navigation**
+   and use collision that blocks **Pawn**. The example uses **BlockAllDynamic**.
+3. In **Project Settings > Navigation Mesh**, set **Runtime Generation** to **Dynamic**.
+   Check the level’s **RecastNavMesh** actor uses that setting too. Play the patrol with
+   the same two spots and your existing gate switch.
+
+{% include figure.html src="gate-patrol.png" alt="The guard walks east around the top of the wall, then returns west through the open gate." caption="One recorded round trip. The guard took the detour and the shortcut on all three trips in NPC Life 1.0.0 on UE 5.6.1." %}
+
+With **Dynamic Modifiers Only**, moving the panel alone left the original route through
+the shut gate. **Dynamic** can rebuild nearby navigation tiles as the panel moves, which
+costs processing time. Test the cost in your level. This example used one guard and
+opened the gate fully before the return trip.
+
 ## Distract a guard
 
 [Download the decoy Blueprints](/docs/npc-daily-life/Decoy.zip) (ZIP, 272 KB).
