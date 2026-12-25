@@ -1,0 +1,10 @@
+The guest has one seed to plant. The host has three.
+Press 4 and click a tilled tile.
+No seeds left. The second tile stays empty.
+Three days later, the bag is full.
+The harvested turnip drops at the guest’s feet.
+Free a slot. Press F twice. Just one turnip.
+Press 6. Hold and release to cast.
+Hook the fish. Keep tension in the band.
+Fish.LengthCm stores 13.8 cm rounded to 14.
+The guest keeps both items. The host keeps all three seeds.

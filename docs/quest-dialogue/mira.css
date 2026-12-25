@@ -1,0 +1,94 @@
+#try-mira {
+  container-type: inline-size;
+  margin: 0 0 18px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  scroll-margin-top: 64px;
+}
+#try-mira summary {
+  font: 16px/1.4 Hearth, monospace;
+  color: var(--gold);
+  padding: 14px;
+  cursor: pointer;
+}
+#try-mira summary:hover { background: var(--line) }
+#try-mira :is(summary, button, textarea, a):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+#exercise { padding: 0 16px 16px }
+#exercise p { margin: 0 }
+#exercise .workspace {
+  margin: 14px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+#exercise label, #exercise #speaker { font: 16px/1.4 Hearth, monospace; color: var(--gold) }
+#exercise label { display: block; margin: 10px 0 5px }
+#exercise label:first-child { margin-top: 0 }
+#exercise :is(textarea,button) {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #85789c;
+  padding: 9px 12px;
+  line-height: 1.45;
+  min-height: 44px;
+  scroll-margin-top: 24px;
+}
+#exercise textarea {
+  display: block;
+  background: var(--code);
+  width: 100%;
+  field-sizing: content;
+  max-height: 12em;
+  resize: vertical;
+}
+#exercise #offer { min-height: 4.3em }
+#exercise textarea[aria-invalid="true"] { border-color: var(--warn) }
+#exercise .error { margin-top: 4px; color: var(--warn) }
+#exercise .error:empty, #feedback:empty { display: none }
+#exercise :is(.note, .export p, .controls, .error, #feedback) { font-size: .92rem }
+#exercise :is(.note, .export p, #feedback) { color: var(--dim) }
+#exercise :is(.note, #feedback) { margin-top: 10px }
+#exercise .preview { display: flex; flex-direction: column; background: var(--panel) }
+#exercise .scene {
+  background: url(shots/gate.png) center 65% / cover;
+  height: 76px;
+  position: relative;
+}
+#exercise .scene img {
+  position: absolute;
+  left: 14px;
+  bottom: -32px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 4px var(--panel);
+}
+#exercise .stage { padding: 6px 15px 14px; flex: 1 }
+#speaker { margin-left: 78px }
+#line, #actions button { overflow-wrap: anywhere; white-space: pre-wrap }
+#exercise #line { margin: 14px 0; font-size: 1.1rem; line-height: 1.45 }
+#actions { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) }
+#exercise button { cursor: pointer; background: var(--line); font-weight: 600 }
+#exercise button:disabled { cursor: default; opacity: .63 }
+#actions button { text-align: start }
+#exercise button:enabled:hover { background: #494267; border-color: var(--gold) }
+#exercise .controls, #exercise .export { display: flex; align-items: center; gap: 14px }
+#exercise .controls {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 8px;
+  padding: 5px 0;
+  margin: 0 15px;
+  border-top: 2px solid var(--line);
+}
+#state { color: #a4ead6; font-weight: 600 }
+#exercise #restart { padding-inline: 3px; border: 0; background: none }
+#exercise #restart:enabled:hover { color: var(--gold); text-decoration: underline }
+#exercise #download { font: 16px Hearth, monospace; background: var(--gold); color: var(--bg); border: 0; flex: none }
+#exercise #download:enabled:hover { background: #ffe4ab }
+@container (max-width: 640px) {
+  #exercise { padding: 0 12px 12px }
+  #exercise .workspace { grid-template-columns: minmax(0, 1fr) }
+  #exercise .export { flex-direction: column; align-items: stretch; gap: 10px }
+}
